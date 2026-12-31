@@ -1,0 +1,41 @@
+Buck 12V to 5V, 100kHz, closed loop, voltage mode, Type III
+* Power stage
+Vin in 0 12
+S1 in sw comp saw SWPWM
+D1 0 sw DSCH
+Csw sw 0 100p
+L1 sw n1 100u
+RL n1 out 0.1
+C1 out c1 100u
+Resr c1 0 50m
+* Load: 0.5A always, +0.5A from 6ms to 8ms
+Rload out 0 10
+Rstep out st 10
+S2 st 0 step 0 SWLOAD
+Vstep step 0 PULSE(0 5 6m 1u 1u 2m)
+* Divider + Type III compensator
+R1 out fb 10k
+R3 out a 499
+C3 a fb 10n
+Rb fb 0 10k
+R2 fb b 10k
+Cz b comp 12n
+C2 fb comp 330p
+* Error amplifier (gain 1e5, GBW 10MHz, output clamped)
+Vref ref 0 PWL(0 0 2m 2.5)
+G1 0 x ref fb 1m
+Rp x 0 100Meg
+Cp x 0 16p
+Dhi x hi DCLAMP
+Dlo lo x DCLAMP
+Vhi hi 0 1.9
+Vlo lo 0 0
+Eamp comp 0 x 0 1
+* PWM ramp 0-2V
+Vsaw saw 0 PULSE(0 2 0 9.9u 50n 10n 10u)
+.model SWPWM SW(Ron=50m Roff=1Meg Vt=0 Vh=2m)
+.model SWLOAD SW(Ron=1m Roff=10Meg Vt=2.5 Vh=0.1)
+.model DSCH D(Is=2e-6 N=1.05 Rs=40m)
+.model DCLAMP D(Is=1e-9 N=0.05)
+.tran 100n 10m 0 100n
+.end

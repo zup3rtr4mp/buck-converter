@@ -1,0 +1,15 @@
+Buck converter 12V to 5V, 1A, 100kHz, open loop
+Vin in 0 12
+Vg g 0 PULSE(0 10 0 20n 20n 4.36u 10u)
+S1 in sw g 0 SWMOD
+D1 0 sw DSCH
+Csw sw 0 100p
+L1 sw n1 100u
+RL n1 out 0.1
+C1 out c1 100u
+Resr c1 0 50m
+Rload out 0 5
+.model SWMOD SW(Ron=50m Roff=1Meg Vt=5 Vh=0.1)
+.model DSCH D(Is=2e-6 N=1.05 Rs=40m)
+.tran 100n 10m 0 100n
+.end
