@@ -21,6 +21,3 @@ Simulated in LTspice and ngspice. No PCB or hardware measurements yet.
 | Output ripple (0.5 A) | 15 mV |
 | Load step 0.5 A to 1 A, dip | 67 mV |
 | Load step 1 A to 0.5 A, overshoot | 71 mV |
-
-## Note
-Built with AI assistance (Claude).
