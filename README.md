@@ -7,6 +7,23 @@ Simulated in LTspice and ngspice. No PCB or hardware measurements yet.
 - `buck_acik_cevrim.cir`: open loop (fixed duty cycle)
 - `buck_kapali_cevrim.cir`: closed loop with soft start and load step
 
+## Block diagram
+```mermaid
+flowchart LR
+  VIN[12 V] --> SW[switch + diode] --> LC[L-C filter] --> OUT[5 V load]
+  OUT --> DIV[divider] --> EA[error amp + Type III]
+  REF[2.5 V soft-start reference] --> EA
+  EA --> PWM[PWM comparator]
+  RAMP[100 kHz ramp] --> PWM
+  PWM --> SW
+```
+
+## Simulation
+![transient](transient.png)
+![bode](bode.png)
+
+`plots.py` regenerates both figures. The Bode plot comes from an averaged model, not from the switching circuit.
+
 ## Design
 - L = 100 uH, C = 100 uF (50 mOhm ESR)
 - LC resonance about 1.6 kHz, ESR zero about 32 kHz
